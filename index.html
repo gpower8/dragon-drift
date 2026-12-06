@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0f2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Dragon Drift: a crazy racing game with dragons, crab monsters, explosions, drifting and superpowers." />
+  <title>Dragon Drift</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="tint"></div>
+
+  <!-- top bar (menus) -->
+  <div id="topbar" class="menu-only">
+    <div class="coins-pill"><span class="coin-ico"></span><span id="coinCount">0</span></div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnFullscreen" title="Fullscreen">⛶</button>
+      <button class="icon-btn" id="btnSettings" title="Settings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <section id="scr-title" class="screen">
+    <div class="logo">
+      <div class="logo-small">🔥 SUPER MAYHEM RACING 🔥</div>
+      <h1><span>DRAGON</span><span>DRIFT</span></h1>
+    </div>
+    <div class="title-buttons">
+      <button class="big-btn go" data-goto="tracks">🏁 RACE!</button>
+      <div class="row">
+        <button class="big-btn blue" data-goto="garage">🚗 GARAGE &amp; SHOP</button>
+        <button class="big-btn pink" data-goto="powers">⚡ SUPERPOWERS</button>
+        <button class="big-btn gold" data-goto="trophies">🏆 TROPHIES</button>
+      </div>
+    </div>
+    <div class="hint-keys desktop-only">Arrows/WASD drive · SPACE drift · E item · Q superpower</div>
+  </section>
+
+  <!-- TRACK SELECT -->
+  <section id="scr-tracks" class="screen panel-screen">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="back-btn" data-goto="title">◀</button>
+        <h2>Pick a Track</h2>
+      </div>
+      <div id="trackList" class="track-list"></div>
+      <div class="diff-row">
+        <span>Difficulty:</span>
+        <div id="diffBtns" class="seg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARAGE -->
+  <section id="scr-garage" class="screen garage-screen">
+    <div class="garage-panel">
+      <div class="panel-head">
+        <button class="back-btn" data-goto="title">◀</button>
+        <div class="tabs" id="garageTabs">
+          <button data-tab="cars" class="on">🚗 Cars</button>
+          <button data-tab="wheels">🛞 Wheels</button>
+          <button data-tab="upgrades">⬆️ Upgrade</button>
+          <button data-tab="paint">🎨 Paint</button>
+        </div>
+      </div>
+      <div id="garageBody" class="garage-body"></div>
+    </div>
+  </section>
+
+  <!-- POWERS -->
+  <section id="scr-powers" class="screen panel-screen">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="back-btn" data-goto="title">◀</button>
+        <h2>Superpowers</h2>
+      </div>
+      <p class="panel-sub">Fill your SUPER meter by drifting, smashing stuff and grabbing coins, then unleash your power! Unlock new powers by doing awesome things.</p>
+      <div id="powerList" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- TROPHIES -->
+  <section id="scr-trophies" class="screen panel-screen">
+    <div class="panel">
+      <div class="panel-head">
+        <button class="back-btn" data-goto="title">◀</button>
+        <h2>Trophies</h2>
+      </div>
+      <div id="trophyList" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="scr-results" class="screen panel-screen">
+    <div class="panel results">
+      <h2 id="resTitle">YOU WIN!</h2>
+      <div class="res-grid">
+        <ol id="resOrder" class="res-order"></ol>
+        <div class="res-right">
+          <div id="resCoins" class="res-coins"></div>
+          <div id="resUnlocks" class="res-unlocks"></div>
+        </div>
+      </div>
+      <div class="res-buttons">
+        <button class="big-btn go" id="btnNext">NEXT TRACK ▶</button>
+        <button class="big-btn blue" id="btnRetry">🔁 RACE AGAIN</button>
+        <button class="big-btn gold" id="btnResGarage">🚗 SHOP</button>
+        <button class="big-btn grey" id="btnResMenu">🏠 MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-tl">
+      <div class="place"><span id="hudPlace">6</span><sup id="hudPlaceSuf">th</sup><small>/<span id="hudTotal">6</span></small></div>
+      <div class="lap">LAP <span id="hudLap">1</span>/<span id="hudLaps">3</span></div>
+      <div class="time" id="hudTime">0:00.0</div>
+    </div>
+    <div class="hud-tc">
+      <div id="itemSlot" class="item-slot"><span id="itemIcon"></span></div>
+    </div>
+    <div class="hud-tr">
+      <div class="coins-pill small"><span class="coin-ico"></span><span id="hudCoins">0</span></div>
+      <button id="btnPause" class="icon-btn">⏸</button>
+    </div>
+    <canvas id="minimap" width="300" height="300"></canvas>
+    <div class="hud-br">
+      <div class="speedo"><span id="hudSpeed">0</span><small>km/h</small></div>
+    </div>
+    <div class="super-wrap">
+      <div class="super-label" id="superLabel">SUPER</div>
+      <div class="super-bar"><div id="superFill"></div></div>
+    </div>
+    <div id="driftMeter"></div>
+    <div id="pops"></div>
+    <div id="countdown"></div>
+  </div>
+
+  <!-- TOUCH CONTROLS -->
+  <div id="touch" class="hidden">
+    <div class="t-left">
+      <button data-ctl="left" class="t-btn steer">◀</button>
+      <button data-ctl="right" class="t-btn steer">▶</button>
+    </div>
+    <div class="t-right">
+      <button data-ctl="super" class="t-btn super" id="tSuper">⚡<small>SUPER</small></button>
+      <button data-ctl="item" class="t-btn item" id="tItem">🎁<small>ITEM</small></button>
+      <button data-ctl="brake" class="t-btn brake">⏬<small>BRAKE</small></button>
+      <button data-ctl="drift" class="t-btn drift">💨<small>DRIFT</small></button>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause" class="modal hidden">
+    <div class="modal-box">
+      <h2>Paused</h2>
+      <button class="big-btn go" id="btnResume">▶ KEEP RACING</button>
+      <button class="big-btn blue" id="btnRestart">🔁 RESTART</button>
+      <button class="big-btn grey" id="btnQuit">🏠 QUIT TO MENU</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settings" class="modal hidden">
+    <div class="modal-box">
+      <h2>Settings</h2>
+      <label class="set-row"><span>🔊 Sound</span><input type="checkbox" id="setSound" /></label>
+      <label class="set-row"><span>🎵 Music</span><input type="checkbox" id="setMusic" /></label>
+      <label class="set-row"><span>✨ Fancy graphics</span><input type="checkbox" id="setQuality" /></label>
+      <label class="set-row"><span>🦶 Auto gas (touch)</span><input type="checkbox" id="setAutoGas" /></label>
+      <div class="controls-help">
+        <b>Keyboard:</b> Arrows/WASD drive · SPACE/Shift drift · E item · Q superpower · P pause<br />
+        <b>Touch:</b> ◀ ▶ steer · hold DRIFT while turning, let go to BOOST<br />
+        <b>Gamepad:</b> stick steer · A gas · RB drift · X item · Y super
+      </div>
+      <button class="big-btn go" id="btnCloseSettings">DONE</button>
+      <button class="link-btn" id="btnReset">Reset all progress</button>
+    </div>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="rotateHint" class="hidden">📱↻ Turn your phone sideways for the best view!</div>
+  <div id="loading"><div class="spinner">🐉</div><div>Loading…</div></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
