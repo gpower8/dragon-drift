@@ -188,8 +188,9 @@ export class Race {
       const s = take(false); if (s < 0) break;
       const side = r() < 0.5 ? -1 : 1;
       // usually one side of the road, sometimes the middle (go around either side)
-      if (r() < 0.3) this.spikes.push(new SpikeStrip(this, s, 0, 7));
-      else this.spikes.push(new SpikeStrip(this, s, side * 4.5, 8));
+      // narrow strips: there is always lots of room to go around
+      if (r() < 0.3) this.spikes.push(new SpikeStrip(this, s, 0, 4));
+      else this.spikes.push(new SpikeStrip(this, s, side * 5.5, 4.5));
     }
     for (let i = 0; i < pop.saws; i++) { const s = take(false); if (s < 0) break; this.saws.push(new Saw(this, s)); }
     for (let i = 0; i < pop.barrels; i++) {
@@ -334,6 +335,8 @@ export class Race {
       : frac < 0.6
         ? { rocket: 30, mine: 15, nitro: 22, shield: 13, shockwave: 13, triple: 7 }
         : { rocket: 25, triple: 22, nitro: 25, shockwave: 15, shield: 10, mine: 3 };
+    // bots never get rockets
+    if (!r.isPlayer) { delete table.rocket; delete table.triple; }
     let total = 0; for (const k in table) total += table[k];
     let x = Math.random() * total;
     for (const k in table) { x -= table[k]; if (x <= 0) return k; }

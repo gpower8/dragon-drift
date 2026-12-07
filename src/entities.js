@@ -128,7 +128,7 @@ export class SpikeStrip {
       if (r.y > 1 || Math.abs(r.idx - this.idx) > 3 && Math.abs(r.idx - this.idx) < t.n - 3) continue;
       const pr = t.project(r.x, r.z, r.idx);
       const along = t.dist[pr.idx] + pr.along - t.dist[this.idx];
-      if (Math.abs(along) < 1.3 && Math.abs(pr.lateral - this.lat) < this.w / 2 + 0.9) {
+      if (Math.abs(along) < 1.3 && Math.abs(pr.lateral - this.lat) < this.w / 2 + 0.5) {
         if (r.stats.spikeImmune || r.flying) {
           if (r.isPlayer && Math.random() < 0.3) this.race.fx.sparkle(r.x, 0.4, r.z, 0xdddddd, 4, 5);
           continue;

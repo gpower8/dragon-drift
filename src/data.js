@@ -141,7 +141,7 @@ export const TRACKS = [
       sun: 0xfff2d0, hemiTop: 0xcdeeff, hemiBottom: 0x4a7a2a, scenery: ['jungleTree', 'jungleTree', 'bushBig', 'rock'],
       plants: ['bush', 'flower', 'mushroom', 'bush', 'flower'], music: 0,
     },
-    pop: { crabs: 4, plants: 70, chompers: 3, spikes: 2, saws: 1, barrels: 3, dragons: 1, ramps: 2, pads: 3, items: 3, coins: 7 },
+    pop: { crabs: 3, plants: 70, chompers: 2, spikes: 1, saws: 1, barrels: 2, dragons: 1, ramps: 2, pads: 3, items: 3, coins: 7 },
   },
   {
     id: 'cove', name: 'Crab Cove', emoji: '🦀',
@@ -153,7 +153,7 @@ export const TRACKS = [
       sun: 0xffffff, hemiTop: 0xd8f2ff, hemiBottom: 0xc9a65a, scenery: ['palm', 'palm', 'rock', 'umbrella'], water: true,
       plants: ['bush', 'flower', 'cactus', 'flower'], music: 1,
     },
-    pop: { crabs: 9, plants: 40, chompers: 1, spikes: 2, saws: 1, barrels: 4, dragons: 1, ramps: 2, pads: 3, items: 3, coins: 7 },
+    pop: { crabs: 7, plants: 40, chompers: 1, spikes: 1, saws: 0, barrels: 2, dragons: 1, ramps: 2, pads: 3, items: 3, coins: 7 },
   },
   {
     id: 'canyon', name: 'Spike Canyon', emoji: '🌵',
@@ -165,7 +165,7 @@ export const TRACKS = [
       sun: 0xfff0d0, hemiTop: 0xffe0b0, hemiBottom: 0x8a4a20, scenery: ['mesa', 'cactusBig', 'rock', 'cactusBig'],
       plants: ['cactus', 'cactus', 'flower', 'bush'], music: 2,
     },
-    pop: { crabs: 4, plants: 45, chompers: 2, spikes: 5, saws: 2, barrels: 5, dragons: 2, ramps: 3, pads: 3, items: 3, coins: 7 },
+    pop: { crabs: 3, plants: 45, chompers: 1, spikes: 3, saws: 1, barrels: 3, dragons: 2, ramps: 3, pads: 3, items: 3, coins: 7 },
   },
   {
     id: 'volcano', name: 'Dragon Volcano', emoji: '🌋',
@@ -177,7 +177,7 @@ export const TRACKS = [
       sun: 0xffb080, hemiTop: 0xff9a70, hemiBottom: 0x401010, scenery: ['volcanoRock', 'deadTree', 'lavaPool', 'volcanoRock'], night: true,
       plants: ['mushroom', 'chomperOnly', 'bush', 'mushroom'], music: 3,
     },
-    pop: { crabs: 5, plants: 35, chompers: 4, spikes: 3, saws: 2, barrels: 6, dragons: 3, ramps: 3, pads: 4, items: 3, coins: 7 },
+    pop: { crabs: 4, plants: 35, chompers: 3, spikes: 2, saws: 1, barrels: 4, dragons: 3, ramps: 3, pads: 4, items: 3, coins: 7 },
   },
 ];
 
