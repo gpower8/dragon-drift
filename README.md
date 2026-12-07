@@ -22,4 +22,4 @@ npm run dev     # local dev server
 npm run build   # production build into dist/
 ```
 Built with three.js and Vite. All graphics are made from code and all sounds are synthesized with Web Audio.
-Deployed as a Render static site (see `render.yaml`).
+Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to main.
