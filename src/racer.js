@@ -17,7 +17,7 @@ export function computeStats(vehicleId, wheelId, upg) {
   const st = {
     maxSpeed: 40 + s.speed * 2.2 + upg.engine * 1.7,
     accel: 15 + s.accel * 2.4,
-    turn: 1.75 + s.handling * 0.12 + upg.handling * 0.07,
+    turn: 1.5 + s.handling * 0.11 + upg.handling * 0.07,
     armor: s.armor + upg.armor,
     boostMul: 1 + upg.turbo * 0.06,
     boostLen: 1,
@@ -237,7 +237,10 @@ export class Racer {
     if (throttle === 0 && brake === 0) this.speed -= Math.sign(this.speed) * Math.min(Math.abs(this.speed), 9 * dt);
 
     // steering + drift
-    this.steerVis += (steer - this.steerVis) * Math.min(1, dt * 9);
+    // ease into a turn (so quick taps make small corrections) but let go / switch sides quickly
+    const turningIn = Math.abs(steer) > Math.abs(this.steerVis) && Math.sign(steer) === Math.sign(this.steerVis || steer);
+    const rate = turningIn ? 3.2 : 8;
+    this.steerVis += THREE.MathUtils.clamp(steer - this.steerVis, -rate * dt, rate * dt);
     const sp01 = Math.min(1, Math.abs(this.speed) / 14);
     const hiSpeed = Math.min(1, Math.max(0, this.speed / Math.max(1, top)));
     if (!this.drifting && controllable && !this.air && input.drift && Math.abs(steer) > 0.25 && this.speed > 17) {
@@ -250,7 +253,7 @@ export class Racer {
     let yaw;
     if (this.drifting) {
       const into = steer * this.driftDir; // -1 outward .. 1 inward
-      yaw = this.driftDir * st.turn * (0.78 + 0.42 * into);
+      yaw = this.driftDir * st.turn * (0.85 + 0.45 * into);
       if (!this.air) {
         this.driftTime += dt * (1 + 0.6 * Math.max(0, into)) * st.driftMul;
         const lvl = this.driftTime > DRIFT_LEVELS[2] ? 3 : this.driftTime > DRIFT_LEVELS[1] ? 2 : this.driftTime > DRIFT_LEVELS[0] ? 1 : 0;

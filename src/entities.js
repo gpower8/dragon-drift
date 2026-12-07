@@ -445,7 +445,7 @@ export class Mine {
     this.z = owner.z - Math.cos(owner.heading) * 4;
     this.mesh.position.set(this.x, 0.6, this.z);
     race.scene.add(this.mesh);
-    this.arm = 0.6; this.life = 45; this.alive = true; this.t = 0;
+    this.arm = 0.6; this.life = 25; this.alive = true; this.t = 0;
     this.light = this.mesh.userData.light;
   }
   update(dt) {

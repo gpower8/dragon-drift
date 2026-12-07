@@ -46,25 +46,38 @@ export class Input {
       const on = new Set(active.values());
       for (const k of Object.keys(this.touch)) set(k, on.has(k));
     };
-    root.addEventListener('pointerdown', e => {
+    const isSteer = c => c === 'left' || c === 'right';
+    // Touch screens: e.touches lists every finger still on the screen, so any button
+    // whose finger is gone gets released, even if the browser lost a touchend.
+    const sync = (e) => {
+      e.preventDefault();
+      this.isTouch = true;
+      const alive = new Set();
+      for (const t of e.touches) {
+        alive.add(t.identifier);
+        const c = ctlAt(t.clientX, t.clientY);
+        const prev = active.get(t.identifier);
+        if (prev === undefined) { if (c) active.set(t.identifier, c); }
+        // a steering finger can slide between left and right; other buttons stay held
+        else if (c && c !== prev && isSteer(c) && isSteer(prev)) active.set(t.identifier, c);
+      }
+      for (const id of [...active.keys()]) if (!alive.has(id)) active.delete(id);
+      refresh();
+    };
+    for (const ev of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) root.addEventListener(ev, sync, { passive: false });
+    const releaseAll = () => { active.clear(); refresh(); };
+    window.addEventListener('blur', releaseAll);
+    document.addEventListener('visibilitychange', releaseAll);
+
+    // Mouse (desktop testing of the on-screen buttons)
+    let mouseCtl = null;
+    root.addEventListener('mousedown', e => {
       const c = ctlAt(e.clientX, e.clientY);
       if (!c) return;
       e.preventDefault();
-      this.isTouch = true;
-      active.set(e.pointerId, c);
-      try { root.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-      refresh();
+      mouseCtl = c; active.set('mouse', c); refresh();
     });
-    root.addEventListener('pointermove', e => {
-      if (!active.has(e.pointerId)) return;
-      const c = ctlAt(e.clientX, e.clientY);
-      // allow sliding between steer buttons, and from steer to steer only
-      const prev = active.get(e.pointerId);
-      if (c && c !== prev && (['left', 'right'].includes(c) === ['left', 'right'].includes(prev))) { active.set(e.pointerId, c); refresh(); }
-    });
-    const up = e => { if (active.delete(e.pointerId)) refresh(); };
-    root.addEventListener('pointerup', up);
-    root.addEventListener('pointercancel', up);
+    window.addEventListener('mouseup', () => { if (mouseCtl) { mouseCtl = null; active.delete('mouse'); refresh(); } });
     root.addEventListener('contextmenu', e => e.preventDefault());
   }
 

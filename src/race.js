@@ -195,7 +195,7 @@ export class Race {
     for (let i = 0; i < pop.barrels; i++) {
       const s = take(false); if (s < 0) break;
       const lat = (r() * 2 - 1) * (HALF_W - 2);
-      const k = 2 + ((r() * 2) | 0);
+      const k = 1 + ((r() * 2) | 0);
       for (let j = 0; j < k; j++) {
         tr.pointAt(s + j, lat + (r() - 0.5) * 3, _v);
         this.barrels.push(new Barrel(this, _v.x, _v.z));
